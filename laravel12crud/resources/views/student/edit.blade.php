@@ -34,11 +34,13 @@
                     <legend>Gender</legend>
                     <div class="radio-group">
                         <label class="radio-option" for="male">
-                            <input id="male" type="radio" name="gender" value="Male" @checked($data['gender'] === 'Male') required>
+                            <input id="male" type="radio" name="gender" value="male" {{($data['gender'] === 'Male')? "checked": ""}}>
+                            <!-- <input id="male" type="radio" name="gender" value="male" @checked($data['gender'] === 'Male') required> -->
                             Male
                         </label>
                         <label class="radio-option" for="female">
-                            <input id="female" type="radio" name="gender" value="Female" @checked($data['gender'] === 'Female')>
+                            <input id="female" type="radio" name="gender" value="female" {{($data['gender'] === 'Female')? "checked": ""}}>
+                            <!-- <input id="female" type="radio" name="gender" value="female" @checked($data['gender'] === 'Female')> -->
                             Female
                         </label>
                     </div>
