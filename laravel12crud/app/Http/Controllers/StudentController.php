@@ -32,7 +32,26 @@ class StudentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+    // $request->validate([
+    //     'name' => 'required',
+    //     'email' => 'required|email',
+    //     'gender' => 'required'
+    // ]);
+
+    $student = new Student();
+
+    // $student->name = $request->name;
+    // $student->email = $request->email;
+    // $student->gender = $request->gender;
+    $student->create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'gender' => $request->gender
+    ]);
+
+    //$student->save();
+
+    return redirect('/students')->with('success', 'Student added successfully!');
     }
 
     /**
@@ -46,9 +65,12 @@ class StudentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Student $student)
+    public function edit(Student $student, $id)
     {
-        //
+        $data= $student->find($id);
+        return view('student.edit', compact('data'));
+
+        //return "I am here";
     }
 
     /**
@@ -62,8 +84,10 @@ class StudentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Student $student)
+    public function destroy(Student $student, $id)
     {
-        //
+        $student = Student::find($id);
+        $student->delete();
+        return redirect('/students')->with('success', 'Delete successfully');
     }
 }
