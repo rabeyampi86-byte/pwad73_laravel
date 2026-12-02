@@ -298,7 +298,7 @@
             <li class="nav-item dropdown user-menu">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                 <img
-                  src="{{asset('backend/img/user2.jpg')}}"
+                  src="{{asset('backend/img/user2-160x160.jpg')}}"
                   class="user-image rounded-circle shadow"
                   alt="Alexander Pierce"
                 />
