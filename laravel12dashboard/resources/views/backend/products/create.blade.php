@@ -36,26 +36,55 @@
                     <div class="card-title">New Product &amp; Entry</div>
                   </div>
                   <div class="card-body">
-                    <form method="post" action="{{route('products.store')}}">
+                    <form method="post" action="{{route('products.store')}}" enctype="multipart/form-data">
                       @csrf
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Name</label>
                         <input type="text" name="name" class="form-control" id="defaultEmail" required />
+                        @error('name')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Details</label>
                         <textarea name="details" rows="6" class="form-control" required></textarea>
+                        @error('details')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Price</label>
                         <input type="number" name="price" class="form-control" id="defaultUrl" required />
+                        @error('price')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
                       </div>
                       <div class="mb-3">
-                        <label class="form-label" for="defaultUrl">quantity</label>
+                        <label class="form-label" for="defaultUrl">Quantity</label>
                         <input type="number" name="quantity" class="form-control" id="defaultUrl" required />
+                        @error('quantity')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="defaultUrl">Featured Photo</label>
+                        <input type="file" name="photo" class="form-control" id="defaultUrl" />
+                        @error('photo')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
                       </div>
                       <button class="btn btn-success" type="submit">
-                        Submit (browser default)
+                        Submit
                       </button>
                     </form>
                   </div>

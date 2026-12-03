@@ -34,6 +34,11 @@
                 <!--begin::Card-->
                 <div class="card mb-4">
                   <!--begin::Card Header-->
+                  @session('success')
+                    <div class="alert alert-success" role="alert">
+                      {{$value}}
+                    </div>
+                  @endsession
                   <div class="card-header">
                     <div class="row g-2 align-items-center">
                       <div class="col-12 col-md-4">
@@ -104,22 +109,21 @@
                             </td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">
-                                <button
-                                  type="button"
-                                  class="btn btn-outline-secondary"
-                                  aria-label="Edit Alexander Pierce"
-                                >
+                                 <form method="POST" action="{{ route('products.destroy', $pro->id) }}">
+                                  @csrf
+                                  @method('DELETE')
+                                <a href="{{route('products.edit', $pro->id)}}"
+                                  type="submit"
+                                  class="btn btn-outline-secondary">
                                   <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                </button>
+                                </a>
+                               
                                 <button
-                                  type="button"
-                                  class="btn btn-outline-danger"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#modal-delete-user"
-                                  aria-label="Delete Alexander Pierce"
-                                >
-                                  <i class="bi bi-trash" aria-hidden="true"> </i>
+                                  type="submit"
+                                  class="btn btn-outline-danger">
+                                  <i class="bi bi-trash"> </i>
                                 </button>
+                                </form>
                               </div>
                             </td>
                           </tr>
