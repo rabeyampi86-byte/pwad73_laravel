@@ -56,8 +56,16 @@
                         <input type="number" name="quantity" value="{{$product->quantity}}" class="form-control" id="defaultUrl" required />
                       </div>
                       <div class="mb-3">
-                        <label class="form-label" for="defaultUrl">Featured Photo</label>
-                        <input type="file" name="photo" value="{{$product->photo}}" class="form-control" id="defaultUrl" required />
+                        <div class="mb-3">
+    <label class="form-label">Featured Photo</label>
+
+    <input type="file" name="photo" class="form-control" />
+
+    @if($product->photo)
+        <img src="{{ asset('product_featured_photos/'.$product->photo) }}"
+             width="100" class="mt-2">
+    @endif
+</div>
                       </div>
                       <button class="btn btn-success" type="submit">
                         Update Product

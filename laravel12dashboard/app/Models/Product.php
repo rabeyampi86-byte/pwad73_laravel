@@ -11,7 +11,8 @@ class Product extends Model
         'description',
         'price',
         'quantity',
-        'featured_photo'
+        'featured_photo',
+        'cateory_id'
     ];
     //protected $table = 'myproducts';
 }

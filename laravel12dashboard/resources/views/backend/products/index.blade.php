@@ -87,9 +87,11 @@
                         <thead>
                           <tr>
                             <th>ID</th>
+                            <th>Photo</th>
                             <th>Product</th>
                             <th>Price</th>
                             <th>Quantity</th>
+                            <th>Category</th>
                             <th class="text-end">Actions</th>
                           </tr>
                         </thead>
@@ -99,13 +101,17 @@
                             <td>
                               {{$pro['id']}}
                               </div>
-                            </td>
+                            </td>img-t
+                            <td><a href="{{route('products.show', $pro['id'])}}"><img width="80" height="80" src="{{$pro['featured_photo']}}" alt="Product photo"></a></td>
                             <td>{{$pro['name']}}</td>
                             <td>
                               <span class="badge text-bg-danger">{{$pro['price']}}</span>
                             </td>
                             <td>
                               <span class="badge text-bg-success">{{$pro['quantity']}}</span>
+                            </td>
+                            <td>
+                              <span class="badge text-bg-success">{{$pro->category_id}}</span>
                             </td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">

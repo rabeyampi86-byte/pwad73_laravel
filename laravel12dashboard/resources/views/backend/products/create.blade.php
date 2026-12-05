@@ -48,6 +48,20 @@
                         @enderror
                       </div>
                       <div class="mb-3">
+                        <label class="form-label" for="defaultEmail">Category Name</label>
+                        <select name="category" id="" class="form-control">
+                          <option value="" selected disabled>Select one</option>
+                          @foreach($cats as $cat)
+                          <option value="{{$cat['id']}}">{{$cat['cat_name']}}</option>
+                          @endforeach
+                        </select>
+                        @error('name')
+                        <div class="alert alert-denger">
+                          {{$message}}
+                        </div>
+                        @enderror
+                      </div>
+                      <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Details</label>
                         <textarea name="details" rows="6" class="form-control" required></textarea>
                         @error('details')
