@@ -82,7 +82,7 @@
                   <!--end::Card Header-->
                   <!--begin::Card Body-->
                   <div class="card-body p-0">
-                    <div class="table-responsive">
+                    <div>
                       <table class="table table-hover align-middle m-0">
                         <thead>
                           <tr>
@@ -101,7 +101,7 @@
                             <td>
                               {{$pro['id']}}
                               </div>
-                            </td>img-t
+                            </td>
                             <td><a href="{{route('products.show', $pro['id'])}}"><img width="80" height="80" src="{{$pro['featured_photo']}}" alt="Product photo"></a></td>
                             <td>{{$pro['name']}}</td>
                             <td>

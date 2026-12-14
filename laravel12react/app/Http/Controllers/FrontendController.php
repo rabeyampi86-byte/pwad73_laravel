@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Student;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-
 class FrontendController extends Controller
 {
     public function home()
     {
-        return Inertia::render('Home');
+        $data['students'] = Student::all();
+        $data['title'] = "Home page";
+        $data['msg'] = "Today's cake was too good";
+        $data['cakes'] = ['Vhapa Petha', 'Pati Shapta', 'Mera Petha', 'Citoyi Petha', 'Puli Petha'];
+        return Inertia::render('Home',$data);
     }
     /**
      * Display a listing of the resource.
