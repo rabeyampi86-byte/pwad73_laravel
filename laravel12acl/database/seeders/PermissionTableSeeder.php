@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Student;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
-
 class PermissionTableSeeder extends Seeder
 {
     /**
@@ -21,7 +21,11 @@ class PermissionTableSeeder extends Seeder
            'product-list',
            'product-create',
            'product-edit',
-           'product-delete'
+           'product-delete',
+           'student-list',
+           'student-create',
+           'student-edit',
+           'student-delete',
         ];
         
         foreach ($permissions as $permission) {

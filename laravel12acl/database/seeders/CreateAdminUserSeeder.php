@@ -16,9 +16,9 @@ class CreateAdminUserSeeder extends Seeder
     public function run(): void
     {
         $user = User::create([
-            'name' => 'Hardik Savani', 
-            'email' => 'admin@gmail.com',
-            'password' => bcrypt('123456')
+            'name' => 'Mst. Rabeya', 
+            'email' => 'rabeya@gmail.com',
+            'password' => bcrypt('rabi@123')
         ]);
         
         $role = Role::create(['name' => 'Admin']);
